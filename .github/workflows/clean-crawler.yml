@@ -4,10 +4,13 @@ name: Check In
 # ✅ Renewal: Run this workflow to reset the 7-day timer and keep "Get Hot News" active
 #
 # 📌 操作方法 / How to use:
-#   1. 点击 "Run workflow" 按钮 / Click "Run workflow" button
-#   2. 每 7 天内至少运行一次 / Run at least once every 7 days
+#   1. 自动：每月 1/7/13/19/25 日 02:00 UTC 自动签到（约每 6 天）
+#   2. 手动：Actions → Check In → Run workflow（随时可手动触发）
 
 on:
+  schedule:
+    # 每 6 天自动续期（UTC 02:00 ≈ 北京时间 10:00）
+    - cron: "0 2 1,7,13,19,25 * *"
   workflow_dispatch:
 
 jobs:
